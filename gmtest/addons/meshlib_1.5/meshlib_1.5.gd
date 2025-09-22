@@ -114,12 +114,15 @@ func regenerate_mesh_library():
 			if mesh_instance == null:
 				print("No MeshInstance3D found in:", file)
 				continue
-
+			
 			meshlib.create_item(id)
 			meshlib.set_item_mesh(id, mesh_instance.mesh)
 			meshlib.set_item_name(id, file.get_basename())
+			var static_body = find_first_static_body(instance)
+			if static_body != null:
+				var shapes = find_static_body_shapes(static_body)
+				meshlib.set_item_shapes(id, shapes)
 			success = true
-			print("added", id)
 
 	var save_result = ResourceSaver.save(meshlib, meshlib_path)
 	if save_result != OK:
@@ -206,6 +209,29 @@ func find_first_mesh_instance(root: Node) -> MeshInstance3D:
 		var result = find_first_mesh_instance(child)
 		if result != null:
 			return result
+	return null
+	
+func find_first_static_body(root: Node) -> StaticBody3D:
+	if root is StaticBody3D:
+		return root
+	for child in root.get_children():
+		var result = find_first_static_body(child)
+		if result != null:
+			return result
+	return null
+	
+func find_static_body_shapes(body: StaticBody3D) -> Array:
+	var shapes = []
+	for child in body.get_children():
+		if child is CollisionShape3D:
+			shapes.push_back(child.shape)
+			shapes.push_back(child.transform)
+	return shapes
+
+func logga(root: Node):
+	print(root)
+	for child in root.get_children():
+		return logga(child)
 	return null
 
 func show_message(message: String, is_error: bool = false):
