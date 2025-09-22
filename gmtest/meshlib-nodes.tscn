@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://b5fggm4n743r7"]
+
+[ext_resource type="PackedScene" uid="uid://d2hybxxo7c3fk" path="res://obj/00-TestFloor-1.glb" id="1_7iowc"]
+[ext_resource type="PackedScene" uid="uid://2nbxgd02qhx5" path="res://obj/01-TestFloor-2.glb" id="2_2ltys"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="00-TestFloor-12" parent="." instance=ExtResource("1_7iowc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6792873, 0, -0.11003852)
+
+[node name="01-TestFloor-22" parent="." instance=ExtResource("2_2ltys")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4495811, 0, -0.030850649)
