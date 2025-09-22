@@ -17,6 +17,7 @@ data = {
 }
 
 [node name="GridMap" type="GridMap" parent="."]
+visible = false
 mesh_library = ExtResource("1_ig7tw")
 cell_center_y = false
 data = {
@@ -27,7 +28,7 @@ data = {
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88354504, 1.522894)
 
 [node name="RigidBody3D" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3464816, -1.4634612)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.98214674, 5.0264378, -3.0692005)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
 shape = SubResource("BoxShape3D_ig7tw")
@@ -36,7 +37,7 @@ shape = SubResource("BoxShape3D_ig7tw")
 mesh = SubResource("BoxMesh_0xm2m")
 
 [node name="RigidBody3D2" type="RigidBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16720223, 2.3464816, -3.380703)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89515376, 2.3464816, -3.380703)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D2"]
 shape = SubResource("BoxShape3D_ig7tw")

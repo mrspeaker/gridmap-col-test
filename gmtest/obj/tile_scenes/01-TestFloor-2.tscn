@@ -1,3 +1,5 @@
-[gd_scene load_steps=2 format=3 uid="uid://"]
-[ext_resource type="PackedScene" path="res://obj/01-TestFloor-2.glb" id="1"]
+[gd_scene load_steps=2 format=3 uid="uid://a"]
+
+[ext_resource type="PackedScene" uid="uid://2nbxgd02qhx5" path="res://obj/01-TestFloor-2.glb" id="1"]
+
 [node name="01-TestFloor-2" instance=ExtResource("1")]
